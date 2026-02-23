@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITEN9 • Grup WhatsApp</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Tema default (light) */
+        :root {
+            --bg-gradient-1: #f0f4fa;
+            --bg-gradient-2: #d9e2ef;
+            --dashboard-bg: rgba(255, 255, 255, 0.6);
+            --text-primary: #1e2a36;
+            --text-secondary: #2c4b3c;
+            --subhead-bg: rgba(220, 248, 198, 0.5);
+            --button-bg: rgba(255, 255, 255, 0.8);
+            --button-border: rgba(37, 211, 102, 0.2);
+            --button-shadow: rgba(0, 100, 50, 0.15);
+            --button-hover: #25d366;
+            --footer-text: #5a6f7e;
+            --logo-bg: white;
+            --logo-border: rgba(37, 211, 102, 0.15);
+        }
+
+        /* Tema Dark */
+        .theme-dark {
+            --bg-gradient-1: #1a232f;
+            --bg-gradient-2: #0f151d;
+            --dashboard-bg: rgba(30, 35, 48, 0.7);
+            --text-primary: #e9edf2;
+            --text-secondary: #b3e0c0;
+            --subhead-bg: rgba(37, 76, 60, 0.6);
+            --button-bg: rgba(45, 55, 72, 0.9);
+            --button-border: rgba(37, 211, 102, 0.3);
+            --button-shadow: rgba(0, 200, 100, 0.2);
+            --button-hover: #1fa855;
+            --footer-text: #9aaebf;
+            --logo-bg: #2d3748;
+            --logo-border: #25d366;
+        }
+
+        /* Tema Forest */
+        .theme-forest {
+            --bg-gradient-1: #2b5a3a;
+            --bg-gradient-2: #1d3e2a;
+            --dashboard-bg: rgba(40, 70, 50, 0.6);
+            --text-primary: #e3f2e5;
+            --text-secondary: #d0e8d5;
+            --subhead-bg: rgba(80, 140, 100, 0.5);
+            --button-bg: rgba(60, 100, 70, 0.8);
+            --button-border: #4caf7a;
+            --button-shadow: rgba(0, 150, 0, 0.3);
+            --button-hover: #3e9e6a;
+            --footer-text: #b0d3b5;
+            --logo-bg: #1e4a2e;
+            --logo-border: #7acf9c;
+        }
+
+        /* Tema Ocean */
+        .theme-ocean {
+            --bg-gradient-1: #1e4b6e;
+            --bg-gradient-2: #0f3550;
+            --dashboard-bg: rgba(20, 60, 90, 0.6);
+            --text-primary: #d4ecf7;
+            --text-secondary: #bbe4fa;
+            --subhead-bg: rgba(50, 130, 180, 0.5);
+            --button-bg: rgba(30, 80, 120, 0.8);
+            --button-border: #3fa7d6;
+            --button-shadow: rgba(0, 160, 255, 0.3);
+            --button-hover: #2f8ec9;
+            --footer-text: #aad1f0;
+            --logo-bg: #0d3b5a;
+            --logo-border: #5fc1e0;
+        }
+
+        /* Tema Sunset */
+        .theme-sunset {
+            --bg-gradient-1: #d9795e;
+            --bg-gradient-2: #b34f4a;
+            --dashboard-bg: rgba(200, 100, 80, 0.6);
+            --text-primary: #fef0e7;
+            --text-secondary: #ffded0;
+            --subhead-bg: rgba(240, 140, 100, 0.5);
+            --button-bg: rgba(190, 90, 70, 0.8);
+            --button-border: #ff9366;
+            --button-shadow: rgba(255, 100, 50, 0.3);
+            --button-hover: #e67e5a;
+            --footer-text: #fccbb8;
+            --logo-bg: #a5533b;
+            --logo-border: #ffa07a;
+        }
+
+        /* Tema Lavender */
+        .theme-lavender {
+            --bg-gradient-1: #b39bc8;
+            --bg-gradient-2: #8f7cb0;
+            --dashboard-bg: rgba(150, 130, 180, 0.6);
+            --text-primary: #f1eaff;
+            --text-secondary: #e2d4f5;
+            --subhead-bg: rgba(180, 150, 210, 0.5);
+            --button-bg: rgba(130, 110, 170, 0.8);
+            --button-border: #c2a5e8;
+            --button-shadow: rgba(170, 130, 240, 0.3);
+            --button-hover: #a58cd1;
+            --footer-text: #d9c9fc;
+            --logo-bg: #6b5b8c;
+            --logo-border: #d9b0ff;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, var(--bg-gradient-1), var(--bg-gradient-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        /* Panel kontrol tema */
+        .theme-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 100;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .theme-panel select {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 30px;
+            padding: 0.3rem 0.8rem;
+            color: inherit;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+            option {
+                background: #1e2a36;
+                color: white;
+            }
+        }
+
+        .theme-panel select option {
+            background: #1e2a36;
+            color: white;
+        }
+
+        .dashboard {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--dashboard-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.15), 
+                        0 10px 20px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: background 0.3s;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            background: var(--logo-bg);
+            border-radius: 50%;
+            box-shadow: 0 15px 30px -8px rgba(0, 110, 70, 0.2), 
+                        0 0 0 4px var(--logo-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-text-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #075e54, #25d366);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text-family {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #128C7E;
+            background: #dcf8c6;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-top: 0.2rem;
+        }
+
+        .subhead {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2.2rem;
+            font-weight: 400;
+            font-size: 1rem;
+            background: var(--subhead-bg);
+            display: block;
+            width: fit-content;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            margin-left: auto;
+            margin-right: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.8rem;
+        }
+
+        .wa-button {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 0.75rem;
+            background: var(--button-bg);
+            padding: 0.9rem 1.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            color: #075e54;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--button-border);
+            box-shadow: 0 8px 20px -6px var(--button-shadow);
+            transition: all 0.25s ease;
+            backdrop-filter: blur(5px);
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        /* Warna teks tombol menyesuaikan tema */
+        body .wa-button {
+            color: #075e54; /* fallback */
+        }
+        .theme-dark .wa-button {
+            color: #dcf8c6;
+        }
+        .theme-forest .wa-button {
+            color: #e3f2e5;
+        }
+        .theme-ocean .wa-button {
+            color: #d4ecf7;
+        }
+        .theme-sunset .wa-button {
+            color: #fef0e7;
+        }
+        .theme-lavender .wa-button {
+            color: #f1eaff;
+        }
+
+        .wa-button i {
+            font-size: 1.6rem;
+            color: #25d366;
+            filter: drop-shadow(0 2px 4px rgba(37, 211, 102, 0.3));
+            flex-shrink: 0;
+        }
+
+        .wa-button:hover {
+            background: var(--button-hover);
+            color: white;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 25px -8px var(--button-hover);
+            border-color: transparent;
+        }
+
+        .wa-button:hover i {
+            color: white;
+        }
+
+        .wa-button:active {
+            transform: translateY(0);
+            box-shadow: 0 8px 15px -6px #128C7E;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-size: 0.8rem;
+            color: var(--footer-text);
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+
+        .footer-note i {
+            color: #f1416c;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard {
+                padding: 1.8rem 1rem;
+                border-radius: 2rem;
+            }
+            .logo {
+                width: 120px;
+                height: 120px;
+            }
+            .buttons-grid {
+                grid-template-columns: 1fr;
+            }
+            .wa-button {
+                padding: 0.9rem 1rem;
+            }
+            .theme-panel {
+                top: 10px;
+                right: 10px;
+                font-size: 0.8rem;
+                padding: 0.3rem 0.8rem;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body class="theme-light">
+    <!-- Panel pemilih tema (dropdown) -->
+    <div class="theme-panel">
+        <i class="fas fa-palette"></i>
+        <select id="themeSelector">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="forest">🌲 Forest</option>
+            <option value="ocean">🌊 Ocean</option>
+            <option value="sunset">🌅 Sunset</option>
+            <option value="lavender">🌸 Lavender</option>
+        </select>
+    </div>
+
+    <div class="dashboard">
+        <!-- LOGO (Fallback teks) -->
+        <div class="logo-container">
+            <div class="logo">
+                <span class="logo-text-main">CITEN9</span>
+                <span class="logo-text-family">FAMILY</span>
+            </div>
+        </div>
+        <!-- Tidak ada teks hint lagi -->
+
+        <!-- Subhead di tengah -->
+        <div class="subhead">pilih grup • klik tombol • langsung join</div>
+
+        <!-- Tempat tombol grup -->
+        <div id="wa-buttons-container" class="buttons-grid"></div>
+
+        <div class="footer-note">
+            <i class="fas fa-bolt"></i> total 19 grup • semua link siap diklik <i class="fas fa-heart"></i>
+        </div>
+    </div>
+
+    <script>
+        // Daftar grup WhatsApp
+        const grupWA = [
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐔𝐓𝐀𝐌𝐀", link: "https://chat.whatsapp.com/E0Fo0rlbIyXGeRp8f1nzjY" },
+            { nama: "𝐆𝐁 𝐎𝐏𝐓𝐄𝐒 𝐂𝐈𝐓𝐄𝐍𝟗 𝐀𝐋𝐋 𝐂𝐀𝐁𝐀𝐍𝐆", link: "https://chat.whatsapp.com/Iuf9m6ZhADNCRLA6tpkEre" },
+            { nama: "𝐒𝐄𝐋𝐄𝐊𝐒𝐈 𝐂𝐈𝐓𝐄𝐍𝟗 𝐕𝐕𝐈𝐏", link: "https://chat.whatsapp.com/Cdq68IssMeFJPhqcATFlqT" },
+            { nama: "𝐋𝐃𝐒 𝐂𝐈𝐓𝐄𝐍𝟗 𝐕¹", link: "https://chat.whatsapp.com/GF448Eg565IDXQNn6Xd8w6" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐈𝐍𝐓𝐈", link: "https://chat.whatsapp.com/DAmDFK00cYfL4rydXgdknu?mode=hqrt1" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐇𝐈𝐆𝐇", link: "https://chat.whatsapp.com/EiZl3vqv7ee4QEuDtAArRo?mode=wwt" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐅𝐄𝐌𝐒", link: "https://chat.whatsapp.com/LwOEMMuTClo6aQyyNM2cv6?mode=ems_copy_c" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐄𝐋𝐈𝐓𝐄", link: "https://chat.whatsapp.com/LfLbgbIIRa3IvZR1C0Ofhl" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐄𝐋𝐈𝐓𝐄 𝐋𝐃𝐒", link: "https://chat.whatsapp.com/Fls6ZvceNXkGO57fZkJb0R" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐉𝐔𝐍𝐈𝐎𝐑", link: "https://chat.whatsapp.com/C3CUVeHZ89A5TpDtrhqv4s?mode=wwt" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐀𝐋𝐋𝐒𝐓𝐀𝐑", link: "https://chat.whatsapp.com/DLL17OqylSj3OgPT5SJTey?mode=wwc" },
+            { nama: "𝐀𝐋𝐋𝐒𝐓𝐀𝐑𝐒 𝐋𝐃𝐒", link: "https://chat.whatsapp.com/EkDStBVaKxaIFH4hqyNDk6?mode=hqrt1" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐉𝐀𝐌𝐀𝐈𝐂𝐀", link: "https://chat.whatsapp.com/HzqQFQHTIuHExHkfTQhQ6z?mode=wwt" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐉𝐀𝐌𝐀𝐈𝐂𝐀 𝐋𝐃𝐒", link: "https://chat.whatsapp.com/FPljITyPHQq4Vkc0uvGhlh?mode=hqrc" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐘𝐎𝐌𝐀𝐍", link: "https://chat.whatsapp.com/HU59pzyS6w3BYVxxfWQ6By" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗<<𝟒𝐋𝐎𝐕𝐄", link: "https://chat.whatsapp.com/K2YyAKlFf7OC09ycqL5zI1?mode=hqrc" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐋𝐎𝐓𝐔𝐒", link: "https://chat.whatsapp.com/CQg3aG7cUc6Je2ptkBA0CY?mode=𝐰𝐰𝐭" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐂𝐔𝐓𝐄", link: "https://chat.whatsapp.com/HK4TkZ94DlJJpRsbk8WgCB?mode=gi_t" },
+            { nama: "𝐂𝐈𝐓𝐄𝐍𝟗 𝐎𝐅𝐅𝐈𝐂𝐈𝐀𝐋", link: "https://chat.whatsapp.com/LebaTZVw52BFubFHXv7WTl?mode=ems_copy_t" }
+        ];
+
+        const container = document.getElementById('wa-buttons-container');
+        container.innerHTML = '';
+
+        grupWA.forEach(grup => {
+            const link = document.createElement('a');
+            link.href = grup.link;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'wa-button';
+
+            const icon = document.createElement('i');
+            icon.className = 'fab fa-whatsapp';
+            link.appendChild(icon);
+
+            const teks = document.createTextNode(grup.nama);
+            link.appendChild(teks);
+
+            container.appendChild(link);
+        });
+
+        // Fungsi ganti tema
+        const themeSelector = document.getElementById('themeSelector');
+        const body = document.body;
+
+        // Muat tema tersimpan
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        body.className = `theme-${savedTheme}`;
+        themeSelector.value = savedTheme;
+
+        themeSelector.addEventListener('change', (e) => {
+            const selected = e.target.value;
+            body.className = `theme-${selected}`;
+            localStorage.setItem('theme', selected);
+        });
+    </script>
+</body>
+</html>
